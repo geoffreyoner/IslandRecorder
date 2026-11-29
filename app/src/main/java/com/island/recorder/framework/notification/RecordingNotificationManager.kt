@@ -74,6 +74,7 @@ class RecordingNotificationManager(
         tileStyle: TileStyle,
         isPaused: Boolean = false,
         bypass: Boolean = false,
+        showIsland: Boolean = true,
         countdownEndsAtMs: Long? = null
     ): Notification {
         val formattedDuration = formatDuration(durationMs)
@@ -92,6 +93,7 @@ class RecordingNotificationManager(
                 if (isPaused) R.string.notification_paused_message else R.string.notification_recording_message
             ),
             bypassSuperIslandRestriction = bypass,
+            showFocusIsland = showIsland,
             countdownEndsAtMs = countdownEndsAtMs
         )
         val actions = createActions(payload)
@@ -192,7 +194,9 @@ class RecordingNotificationManager(
         builder.addAction(R.drawable.ic_stop, actions.stopTitle, actions.stop)
 
         return builder.build().apply {
-            extras.putAll(buildSuperIslandExtras(payload, actions))
+            if (payload.showFocusIsland) {
+                extras.putAll(buildSuperIslandExtras(payload, actions))
+            }
         }
     }
 
@@ -535,6 +539,7 @@ class RecordingNotificationManager(
         val title: String,
         val contentText: String,
         val bypassSuperIslandRestriction: Boolean,
+        val showFocusIsland: Boolean,
         val countdownEndsAtMs: Long?
     ) {
         val now: Long = System.currentTimeMillis()

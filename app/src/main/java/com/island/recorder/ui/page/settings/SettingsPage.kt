@@ -464,6 +464,16 @@ fun SettingsPage(
                         onCheckedChange = viewModel::setScreenShareProtectionBypassed
                     )
                     SwitchPreference(
+                        title = stringResource(R.string.show_focus_island),
+                        summary = stringResource(R.string.show_focus_island_summary),
+                        checked = currentSettings.showFocusIsland,
+                        onCheckedChange = {
+                            scope.launch {
+                                appSettingsRepo.putBoolean(BooleanSetting.ShowFocusIsland, it)
+                            }
+                        }
+                    )
+                    SwitchPreference(
                         title = stringResource(R.string.bypass_focus_island),
                         summary = stringResource(
                             if (selectedAuthorizerAvailable) {

@@ -119,6 +119,7 @@ data class RecordingSettings(
     val stopOnLockScreen: Boolean = false,
     val bypassScreenShareProtection: Boolean = true,
     val bypassFocusIsland: Boolean = false,
+    val showFocusIsland: Boolean = true,
     val tileStyle: TileStyle = TileStyle.DEFAULT,
     val skipStartConfirmation: Boolean = false
 ) : Parcelable {

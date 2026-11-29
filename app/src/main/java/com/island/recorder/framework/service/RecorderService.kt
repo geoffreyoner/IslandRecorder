@@ -249,8 +249,10 @@ class RecorderService : Service() {
                 foregroundServiceType =
                     foregroundServiceType or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
             }
+            val showIsland = settings.showFocusIsland
+            val bypass = settings.bypassFocusIsland && showIsland
             recordingNotificationManager.runWithSuperIslandBypass(
-                bypass = settings.bypassFocusIsland
+                bypass = bypass
             ) {
                 countdownDeadline = if (startWithCountdown) {
                     SystemClock.elapsedRealtime() + START_COUNTDOWN_MS
@@ -260,7 +262,8 @@ class RecorderService : Service() {
                 val notification = recordingNotificationManager.createRecordingNotification(
                     0L,
                     tileStyle = settings.tileStyle,
-                    bypass = settings.bypassFocusIsland,
+                    bypass = bypass,
+                    showIsland = showIsland,
                     countdownEndsAtMs = if (startWithCountdown) {
                         System.currentTimeMillis() + START_COUNTDOWN_MS
                     } else {
@@ -520,12 +523,13 @@ class RecorderService : Service() {
                 _recordingState.value = RecordingState.Recording(0)
                 logStartupStep("state set Recording")
                 requestTileRefresh(this@RecorderService)
-                val bypass = settings.bypassFocusIsland
+                val bypass = settings.bypassFocusIsland && settings.showFocusIsland
                 recordingNotificationManager.updateNotification(
                     recordingNotificationManager.createRecordingNotification(
                         0L,
                         tileStyle = settings.tileStyle,
-                        bypass = bypass
+                        bypass = bypass,
+                        showIsland = settings.showFocusIsland
                     ),
                     bypass = bypass
                 )
@@ -886,15 +890,18 @@ class RecorderService : Service() {
             muxer?.onPause()
             requestTileRefresh(this)
 
+            val showIsland = currentSettings?.showFocusIsland ?: true
+            val bypass = (currentSettings?.bypassFocusIsland ?: false) && showIsland
             val notification = recordingNotificationManager.createRecordingNotification(
                 currentState.durationMs,
                 tileStyle = currentSettings?.tileStyle ?: TileStyle.DEFAULT,
                 isPaused = true,
-                bypass = currentSettings?.bypassFocusIsland ?: false
+                bypass = bypass,
+                showIsland = showIsland
             )
             recordingNotificationManager.updateNotification(
                 notification,
-                bypass = currentSettings?.bypassFocusIsland ?: false
+                bypass = bypass
             )
         } else {
             Timber.d("Ignoring pause request in state=$currentState")
@@ -911,14 +918,17 @@ class RecorderService : Service() {
             videoEncoder?.requestSyncFrame()
             requestTileRefresh(this)
 
+            val showIsland = currentSettings?.showFocusIsland ?: true
+            val bypass = (currentSettings?.bypassFocusIsland ?: false) && showIsland
             val notification = recordingNotificationManager.createRecordingNotification(
                 currentState.durationMs,
                 tileStyle = currentSettings?.tileStyle ?: TileStyle.DEFAULT,
-                bypass = currentSettings?.bypassFocusIsland ?: false
+                bypass = bypass,
+                showIsland = showIsland
             )
             recordingNotificationManager.updateNotification(
                 notification,
-                bypass = currentSettings?.bypassFocusIsland ?: false
+                bypass = bypass
             )
         } else {
             Timber.d("Ignoring resume request in state=$currentState")

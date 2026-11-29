@@ -64,6 +64,8 @@
     <string name="bypass_screen_share_protection_os4_summary">关闭小米屏幕共享保护</string>
     <string name="bypass_focus_island">绕过小米超级岛白名单</string>
     <string name="bypass_focus_island_summary">发送通知时临时断开 XMSF 网络以绕过系统白名单限制</string>
+    <string name="show_focus_island">显示超级岛</string>
+    <string name="show_focus_island_summary">录制时将通知显示为小米超级岛</string>
     <string name="shizuku_status_authorized">已授权</string>
     <string name="shizuku_status_not_authorized">未授权</string>
     <string name="shizuku_status_tap_to_authorize">点击以授权</string>

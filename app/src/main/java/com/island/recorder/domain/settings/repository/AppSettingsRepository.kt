@@ -22,6 +22,7 @@ enum class BooleanSetting {
     StopOnLockScreen,
     BypassScreenShareProtection,
     BypassFocusIsland,
+    ShowFocusIsland,
     HideLauncherIcon,
     FirstLaunch
 }

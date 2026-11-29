@@ -96,6 +96,7 @@ class AppSettingsRepositoryImpl(
                 bypassScreenShareProtection =
                     prefs[AppDataStore.BYPASS_SCREEN_SHARE_PROTECTION] ?: true,
                 bypassFocusIsland = prefs[AppDataStore.BYPASS_FOCUS_ISLAND] ?: false,
+                showFocusIsland = prefs[AppDataStore.SHOW_FOCUS_ISLAND] ?: true,
                 tileStyle = safeValueOf(prefs[AppDataStore.TILE_STYLE], TileStyle.DEFAULT),
                 skipStartConfirmation = prefs[AppDataStore.SKIP_START_CONFIRMATION] ?: false
             ),
@@ -189,6 +190,10 @@ class AppSettingsRepositoryImpl(
                 recordingSettings = preferences.recordingSettings.copy(bypassFocusIsland = value)
             )
 
+            BooleanSetting.ShowFocusIsland -> preferences.copy(
+                recordingSettings = preferences.recordingSettings.copy(showFocusIsland = value)
+            )
+
             BooleanSetting.HideLauncherIcon -> preferences.copy(hideLauncherIcon = value)
 
             BooleanSetting.FirstLaunch -> preferences.copy(isFirstLaunch = value)
@@ -215,6 +220,7 @@ class AppSettingsRepositoryImpl(
             BooleanSetting.BypassScreenShareProtection ->
                 AppDataStore.BYPASS_SCREEN_SHARE_PROTECTION
             BooleanSetting.BypassFocusIsland -> AppDataStore.BYPASS_FOCUS_ISLAND
+            BooleanSetting.ShowFocusIsland -> AppDataStore.SHOW_FOCUS_ISLAND
             BooleanSetting.HideLauncherIcon -> AppDataStore.HIDE_LAUNCHER_ICON
             BooleanSetting.FirstLaunch -> AppDataStore.FIRST_LAUNCH
         }
