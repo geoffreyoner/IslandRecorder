@@ -564,6 +564,7 @@ class RecorderService : Service() {
         var waitingForFirstVideoKeyFrame = true
         var lastSyncFrameRequestElapsedMs = 0L
         var lastDurationUpdateElapsedMs = 0L
+        var lastNotificationUpdateElapsedMs = 0L
         var endOfStreamSignaled = false
         var endOfStreamDrained = false
         var endOfStreamDeadlineElapsedMs = 0L
@@ -576,6 +577,21 @@ class RecorderService : Service() {
             val currentDuration = System.currentTimeMillis() - startTime - pausedDuration
             _recordingState.value = RecordingState.Recording(currentDuration)
             lastDurationUpdateElapsedMs = now
+
+            val settings = currentSettings
+            if (settings != null && now - lastNotificationUpdateElapsedMs >= 1_000L) {
+                lastNotificationUpdateElapsedMs = now
+                val bypass = settings.bypassFocusIsland && settings.showFocusIsland
+                recordingNotificationManager.updateNotification(
+                    recordingNotificationManager.createRecordingNotification(
+                        currentDuration,
+                        tileStyle = settings.tileStyle,
+                        bypass = bypass,
+                        showIsland = settings.showFocusIsland
+                    ),
+                    bypass = bypass
+                )
+            }
         }
 
         fun requestSyncFrameThrottled() {

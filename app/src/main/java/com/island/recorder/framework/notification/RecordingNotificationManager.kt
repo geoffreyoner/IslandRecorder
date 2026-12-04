@@ -176,12 +176,8 @@ class RecordingNotificationManager(
             .setContentIntent(actions.content)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setWhen(payload.timerWhen)
-            .setShowWhen(true)
-            .setUsesChronometer(!payload.isPaused)
-            .setChronometerCountDown(payload.isCountingDown)
+            .setShowWhen(false)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setCategory(NotificationCompat.CATEGORY_SERVICE)
         if (payload.isCountingDown) {
             builder.setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         } else {
